@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>见字如面｜拆开读信</title>
+    <style id="theme-vars">
+:root {
+  --jzr-paper: #f8f7f2;
+  --jzr-paper-deep: #f0eee6;
+  --jzr-ink: #1f211d;
+  --jzr-muted: #686b62;
+  --jzr-line: #d8d5ca;
+  --jzr-moss: #4f6345;
+  --jzr-moss-deep: #394a34;
+  --jzr-seal: #965944;
+  --jzr-white: #fffdf8;
+  --jzr-title-font: "Songti SC", STSong, SimSun, serif;
+  --jzr-body-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --jzr-radius-sm: 4px;
+  --jzr-radius-md: 8px;
+  --jzr-radius-lg: 14px;
+  --jzr-shadow-soft: 0 18px 40px rgba(31, 33, 29, 0.05);
+  --jzr-shadow-paper: 0 22px 55px rgba(57, 74, 52, 0.05);
+  --jzr-max-width: 1400px;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--jzr-body-font);
+  background: var(--jzr-paper);
+  color: var(--jzr-ink);
+}
+
+.font-title {
+  font-family: var(--jzr-title-font);
+}
+
+.font-body {
+  font-family: var(--jzr-body-font);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-muted: var(--jzr-muted);
+  }
+  @layer base {
+    body { background: var(--jzr-background); color: var(--jzr-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body>
+  <div class="page-context">
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#">见字如面</a>
+        <nav class="nav" aria-label="主导航">
+          <a class="nav__item" href="#">共同记忆</a>
+          <a class="nav__item nav__item--active" href="#">往来书信</a>
+        </nav>
+        <a class="close-link" href="#" data-dom-id="letter-read-close">收起</a>
+      </div>
+    </header>
+
+    <main class="background-stage">
+      <section class="background-stack">
+        <div class="background-note">
+          <h1 class="font-title background-title">来信</h1>
+          <p class="background-copy">底层仍然保留书信列表的位置关系，只是此刻阅读被安静地放到了最前面。</p>
+        </div>
+        <div class="background-row">
+          <div class="background-card">
+            <p class="font-title background-card__title">桥边夜风</p>
+            <p class="background-card__meta">未读来信</p>
+            <p class="background-card__copy">周屿在六月十六日夜里写来的那封信，现在已经被完整展开。</p>
+          </div>
+          <div class="background-card">
+            <p class="font-title background-card__title">灯下回信</p>
+            <p class="background-card__meta">上一封回信</p>
+            <p class="background-card__copy">林澄写过的上一封回信留在旁边，像阅读之后自然会跟上的下一页。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" aria-hidden="true"></div>
+
+  <article class="letter-paper" aria-label="阅读信件">
+    <h2 class="font-title paper-title">桥边夜风</h2>
+    <div class="letter-paper__head">
+      <div class="paper-meta">
+        <p><span>写信人</span> 周屿</p>
+        <p><span>收信人</span> 林澄</p>
+      </div>
+      <div class="paper-meta paper-meta--right">
+        <p><span>主题</span> 桥边夜风</p>
+        <p><span>日期</span> 六月十六日 夜里 22:14</p>
+      </div>
+    </div>
+
+    <div class="letter-paper__body">
+      <div class="paper-content font-title">
+        <p>林澄：</p>
+        <p>昨晚路过桥边时，我忽然觉得有一段话还是更适合写给你，所以没有回家再说，而是先在路灯下把它写下来。</p>
+        <p>风吹得有点大，纸边一直轻轻晃。我原本只是想告诉你，那张晚风里的照片很好看，后来又觉得其实更想说的是：每次和你一起走路，我都会有一种日子被认真收好的感觉。</p>
+        <p>我们好像没有做什么了不起的事，只是把普通的傍晚、散步、回家路上的停顿，一点点记成了只有两个人知道的内容。可正因为它们普通，才更值得慢慢写下来。</p>
+        <p>如果你今晚也刚好经过那座桥，就替我再看一眼风从水面过去的样子。等你愿意的时候，也写一封回信给我。</p>
+        <p>周屿</p>
+      </div>
+      <p class="paper-end">· 见字如面 ·</p>
+    </div>
+
+    <div class="letter-paper__foot">
+      <a class="ghost-link" href="#">返回书信</a>
+      <a class="reply-button" href="#" data-dom-id="letter-read-reply">回信</a>
+    </div>
+  </article>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>信纸悬浮在原有页面之上，阅读结束后会回到书信页，节奏仍然是缓慢而安静的。</p>
+    </div>
+  </footer>
+
+  <style>
+    body {
+      background: var(--jzr-paper);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .topbar,
+    .footer {
+      background: var(--jzr-paper);
+      border-bottom: 1px solid var(--jzr-line);
+    }
+
+    .footer {
+      border-bottom: 0;
+      border-top: 1px solid var(--jzr-line);
+    }
+
+    .topbar__inner,
+    .background-stage,
+    .footer__inner {
+      width: min(100% - 32px, var(--jzr-max-width));
+      margin: 0 auto;
+    }
+
+    .topbar__inner {
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .brand,
+    .nav__item,
+    .close-link,
+    .ghost-link,
+    .reply-button {
+      text-decoration: none;
+      color: var(--jzr-ink);
+    }
+
+    .brand {
+      font-family: var(--jzr-title-font);
+      font-size: 24px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      overflow-x: auto;
+    }
+
+    .nav__item {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      font-size: 15px;
+    }
+
+    .nav__item--active {
+      border-bottom-color: var(--jzr-moss);
+    }
+
+    .close-link,
+    .ghost-link,
+    .reply-button {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 15px;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .reply-button {
+      border-color: var(--jzr-moss);
+      background: var(--jzr-moss);
+      color: var(--jzr-white);
+    }
+
+    .close-link:hover,
+    .close-link:focus-visible,
+    .ghost-link:hover,
+    .ghost-link:focus-visible,
+    .reply-button:hover,
+    .reply-button:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .background-stage {
+      padding: 28px 0 160px;
+    }
+
+    .background-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .background-title,
+    .background-card__title,
+    .paper-title {
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .background-title {
+      font-size: clamp(30px, 4vw, 46px);
+      text-wrap: balance;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .background-copy,
+    .background-card__meta,
+    .background-card__copy,
+    .footer__inner p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--jzr-muted);
+    }
+
+    .background-copy {
+      margin-top: 14px;
+      max-width: 34rem;
+    }
+
+    .background-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .background-card {
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-md);
+      padding: 18px;
+      background: color-mix(in srgb, var(--jzr-paper) 82%, var(--jzr-white) 18%);
+    }
+
+    .background-card__title {
+      margin-top: 8px;
+      font-size: 24px;
+    }
+
+    .background-card__copy {
+      margin-top: 8px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: color-mix(in srgb, var(--jzr-moss-deep) 16%, transparent);
+      backdrop-filter: blur(5px);
+      z-index: 1;
+    }
+
+    .letter-paper {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(100% - 32px, 860px);
+      max-height: calc(100vh - 48px);
+      overflow: auto;
+      background: var(--jzr-white);
+      border: 1px solid color-mix(in srgb, var(--jzr-line) 88%, var(--jzr-paper) 12%);
+      border-radius: var(--jzr-radius-sm);
+      box-shadow: var(--jzr-shadow-paper);
+      z-index: 2;
+      padding: 34px clamp(20px, 4vw, 56px);
+    }
+
+    .letter-paper__head,
+    .letter-paper__foot {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .letter-paper__head {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--jzr-line);
+    }
+
+    .paper-meta {
+      display: grid;
+      gap: 6px;
+    }
+
+    .paper-meta p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--jzr-muted);
+    }
+
+    .paper-meta span {
+      display: inline-block;
+      min-width: 4.5em;
+      color: var(--jzr-ink);
+    }
+
+    .paper-meta--right {
+      justify-items: end;
+      text-align: right;
+    }
+
+    .letter-paper__body {
+      padding: 28px 0 22px;
+    }
+
+    .paper-title {
+      font-size: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--jzr-line);
+    }
+
+    .paper-content {
+      display: grid;
+      gap: 16px;
+      font-size: 18px;
+      line-height: 2;
+      color: var(--jzr-ink);
+    }
+
+    .paper-content p {
+      margin: 0;
+    }
+
+    .paper-end {
+      margin: 28px 0 0;
+      text-align: center;
+      font-size: 16px;
+      color: var(--jzr-seal);
+      letter-spacing: 0.18em;
+    }
+
+    .letter-paper__foot {
+      border-top: 1px solid var(--jzr-line);
+      padding-top: 20px;
+      align-items: center;
+    }
+
+    .letter-paper__foot .ghost-link {
+      justify-self: start;
+    }
+
+    .letter-paper__foot .reply-button {
+      justify-self: end;
+    }
+
+    .footer__inner {
+      padding: 20px 0 32px;
+    }
+
+    .footer__inner p {
+      margin: 0;
+    }
+
+    @media (max-width: 960px) {
+      .topbar__inner,
+      .background-row,
+      .letter-paper__head,
+      .letter-paper__foot {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar__inner {
+        padding: 14px 0;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .paper-meta--right,
+      .letter-paper__foot .reply-button,
+      .letter-paper__foot .ghost-link {
+        justify-items: start;
+        justify-self: start;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar__inner,
+      .background-stage,
+      .footer__inner {
+        width: min(100% - 24px, var(--jzr-max-width));
+      }
+
+      .nav,
+      .close-link,
+      .ghost-link,
+      .reply-button {
+        width: 100%;
+      }
+
+      .letter-paper {
+        width: min(100% - 16px, 860px);
+        max-height: calc(100vh - 24px);
+        padding: 20px 16px 24px;
+      }
+
+      .paper-content {
+        font-size: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .close-link,
+      .ghost-link,
+      .reply-button {
+        transition-duration: 0.01ms;
+        transform: none !important;
+      }
+    }
+  </style>
+</body>
+</html>

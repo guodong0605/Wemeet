@@ -1,0 +1,590 @@
+{
+  "project": {
+    "name": "见字如面",
+    "path": "C:\\Users\\99026\\AppData\\Roaming\\TRAE SOLO\\ModularData\\ai-agent\\work-mode-projects\\6a583f4a3b2b70e56702ac97\\jian-zi-ru-mian",
+    "operation": "create",
+    "deviceType": "desktop",
+    "language": "zh-CN",
+    "dashboardMode": false,
+    "replicationMode": null,
+    "sourceUrl": null,
+    "visualSpecExcerpt": "双人私人书信网站，强调共同记忆与书信仪式感，桌面与手机兼容，温暖纸张与现代相册结合，不要社交平台或后台感。",
+    "styleDefinitionBrief": "温暖纸张与现代相册结合，苔绿与火漆红点缀，宋体叙事标题，无衬线控件，留白克制。",
+    "designRead": "双人私人书信网站 / 年轻朋友 / 温暖人文克制 / 中低密度 / 避免社交平台与后台卡片感",
+    "designDials": {
+      "layoutVariance": 4,
+      "motionIntensity": 2,
+      "visualDensity": 2
+    },
+    "styleContinuityAnchors": {
+      "colorSystem": {
+        "primaryColorRole": "单一苔绿色承担主按钮、选中态与关键入口",
+        "brandHuePolicy": "不使用第二品牌色，火漆红只做少量情感强调",
+        "stateColors": "成功/提醒等状态沿用中性色与主色轻度变化"
+      },
+      "shapeSystem": "整体以直角和小圆角为主，头像、火漆印章与手机新增按钮允许更柔和形状",
+      "typographySystem": "宋体用于叙事标题与书信正文，无衬线用于导航、按钮、表单与说明",
+      "spacingSystem": "大留白首屏，开放式双栏与细分隔线，不使用拥挤卡片网格",
+      "componentLanguage": "信封、信纸、杂志式记忆条目、克制按钮、底部导航",
+      "surfaceAndDepth": "常规区域几乎无阴影，信封与信纸使用轻柔纸张悬浮阴影",
+      "imageryAndIconography": "图片强调生活感与共同回忆，图标线性、轻量、低干扰",
+      "interactionTone": "动效克制，轻微上移、缩放、旋转，尊重减少动态效果设置"
+    },
+    "specsConstraints": null,
+    "sharedProjectShellContract": {
+      "navigationShell": "统一顶栏品牌、主导航与账号区域；移动端转为简洁头部与底部导航",
+      "primaryColorSystem": "纸张白为背景，苔绿色为唯一品牌主色，火漆红仅作点缀",
+      "typographySystem": "标题使用 Songti 系列，正文与控件使用微软雅黑/PingFang/system-ui",
+      "radiusScale": "4/8/14/9999 的克制圆角体系，普通卡片不上大圆角",
+      "surfaceDepthModel": "细线边界优先，普通面板无重阴影，浮层与信纸可用柔和阴影",
+      "ctaStyle": "主按钮为苔绿色实心，次按钮为透明描边，尺寸偏舒展",
+      "alignmentRules": "最大宽度 1400px，桌面左右双栏，移动端单列且保留标题与信封层次"
+    },
+    "generationTree": {
+      "root": {
+        "nodeId": "gen-project-shell",
+        "kind": "project-shell",
+        "pageIds": [
+          "page-login",
+          "page-memory-home",
+          "page-memory-archive",
+          "page-letters",
+          "page-compose-modal",
+          "page-letter-read"
+        ],
+        "output": "partials/project-shell.html",
+        "sharedRegions": [
+          "brand top bar",
+          "paper background",
+          "content wrapper"
+        ],
+        "privateRegions": [],
+        "mutableSlots": [
+          "activeNavItem",
+          "pageTitle",
+          "heroState"
+        ],
+        "status": "generated",
+        "children": [
+          {
+            "nodeId": "gen-page-login",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-login"
+            ],
+            "output": "pages/login.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "login split hero"
+            ],
+            "mutableSlots": [],
+            "status": "generated",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-memory-home",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-memory-home"
+            ],
+            "output": "pages/memory-home.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "welcome hero",
+              "unread envelope",
+              "recent memories"
+            ],
+            "mutableSlots": [],
+            "status": "generated",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-memory-archive",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-memory-archive"
+            ],
+            "output": "pages/memory-archive.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "archive list"
+            ],
+            "mutableSlots": [],
+            "status": "generated",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-letters",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-letters"
+            ],
+            "output": "pages/letters.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "inbox outbox columns"
+            ],
+            "mutableSlots": [],
+            "status": "generated",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-compose-modal",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-compose-modal"
+            ],
+            "output": "pages/compose-modal.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "compose modal overlay"
+            ],
+            "mutableSlots": [],
+            "status": "generated",
+            "children": []
+          },
+          {
+            "nodeId": "gen-page-letter-read",
+            "kind": "page-leaf",
+            "pageIds": [
+              "page-letter-read"
+            ],
+            "output": "pages/letter-read.html",
+            "sharedRegions": [],
+            "privateRegions": [
+              "letter reading overlay"
+            ],
+            "mutableSlots": [],
+            "status": "generated",
+            "children": []
+          }
+        ]
+      }
+    }
+  },
+  "designSource": {
+    "operatingMode": "free-explore",
+    "libraryIdentity": {
+      "name": null,
+      "id": null,
+      "version": null,
+      "scope": null,
+      "path": null,
+      "versionSource": null
+    },
+    "cssFilePath": "C:\\Users\\99026\\AppData\\Roaming\\TRAE SOLO\\ModularData\\ai-agent\\work-mode-projects\\6a583f4a3b2b70e56702ac97\\jian-zi-ru-mian\\colors_and_type.css",
+    "brandPrefix": "jzr",
+    "themeMode": "light",
+    "designDecisionSummary": "用纸张白与苔绿色建立长期陪伴感，用宋体叙事强化书信气质，整体布局开放、克制、非社交平台化。",
+    "componentContractKind": "compact-json",
+    "forbiddenInventedComponents": [
+      "dashboard",
+      "analytics-card",
+      "public-profile"
+    ],
+    "allowedComponents": [
+      "top-navigation",
+      "account-selector",
+      "envelope-card",
+      "memory-row",
+      "editor-modal",
+      "letter-paper",
+      "mobile-tabbar"
+    ],
+    "styleConstraints": {
+      "radiusMax": 16,
+      "spacingBase": 4,
+      "fontSizeBody": 16,
+      "fontSizeMin": 12,
+      "controlHeightDefault": 44,
+      "controlHeightLarge": 52,
+      "staticShadowAlphaMax": 0.05
+    },
+    "productContext": {
+      "kitType": "private-letter-memory-site",
+      "productType": "双人共享私人网站"
+    },
+    "actualTokenNameReference": [
+      {
+        "semanticPurpose": "主背景",
+        "tokenName": "jzr-paper"
+      },
+      {
+        "semanticPurpose": "正文颜色",
+        "tokenName": "jzr-ink"
+      },
+      {
+        "semanticPurpose": "主按钮与选中态",
+        "tokenName": "jzr-moss"
+      },
+      {
+        "semanticPurpose": "情感强调",
+        "tokenName": "jzr-seal"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "nodeId": "page-login",
+      "slug": "login",
+      "title": "登录",
+      "htmlSrc": "pages/login.html",
+      "pageIndex": 1,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "showcase",
+      "businessScenario": "双人私人书信网站登录",
+      "visualNorthStar": "像翻开一本只属于两个人的册页，安静、可靠、有温度。",
+      "compositionPattern": "editorial split narrative hero",
+      "continuityAnchors": [
+        "深苔绿色叙事区",
+        "纸张感登录面板",
+        "宋体大标题"
+      ],
+      "libraryRestraintMode": false,
+      "uiKitPath": null,
+      "componentPlan": [
+        "account-selector",
+        "pin-input",
+        "primary-button"
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": [
+        "避免做成通用后台登录页"
+      ]
+    },
+    {
+      "nodeId": "page-memory-home",
+      "slug": "memory-home",
+      "title": "共同记忆",
+      "htmlSrc": "pages/memory-home.html",
+      "pageIndex": 2,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "showcase",
+      "businessScenario": "共同记忆首页",
+      "visualNorthStar": "首屏同时表达共同记忆与私人书信，像一本正在续写的相册杂志。",
+      "compositionPattern": "two-column editorial landing",
+      "continuityAnchors": [
+        "双栏首屏",
+        "未读信封",
+        "杂志式记忆条目"
+      ],
+      "libraryRestraintMode": false,
+      "uiKitPath": null,
+      "componentPlan": [
+        "top-navigation",
+        "envelope-card",
+        "memory-row",
+        "quick-actions"
+      ],
+      "imagePlan": [
+        "shared-memory-photo.png"
+      ],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": [
+        "避免密集卡片网格"
+      ]
+    },
+    {
+      "nodeId": "page-memory-archive",
+      "slug": "memory-archive",
+      "title": "全部记忆",
+      "htmlSrc": "pages/memory-archive.html",
+      "pageIndex": 3,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "information-dense",
+      "businessScenario": "全部共同记忆档案列表",
+      "visualNorthStar": "像整理好的私人档案页，信息完整但仍然轻盈。",
+      "compositionPattern": "archive editorial list",
+      "continuityAnchors": [
+        "细分隔线",
+        "纵向档案列表",
+        "同一纸张色系统"
+      ],
+      "libraryRestraintMode": false,
+      "uiKitPath": null,
+      "componentPlan": [
+        "top-navigation",
+        "archive-list",
+        "filterless-action-bar"
+      ],
+      "imagePlan": [
+        "shared-memory-photo.png"
+      ],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": [
+        "避免列表过度压缩"
+      ]
+    },
+    {
+      "nodeId": "page-letters",
+      "slug": "letters",
+      "title": "往来书信",
+      "htmlSrc": "pages/letters.html",
+      "pageIndex": 4,
+      "stateGroupId": null,
+      "stateRole": null,
+      "baseStatePageId": null,
+      "sharedShellContract": [],
+      "mutableRegions": [],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "information-dense",
+      "businessScenario": "收件箱与寄件箱",
+      "visualNorthStar": "像两叠并置的手写信件，理性有序但保留情感仪式。",
+      "compositionPattern": "dual-column reading room",
+      "continuityAnchors": [
+        "左右双栏",
+        "火漆红未读标识",
+        "纸质阅读感"
+      ],
+      "libraryRestraintMode": false,
+      "uiKitPath": null,
+      "componentPlan": [
+        "top-navigation",
+        "inbox-list",
+        "outbox-list",
+        "primary-button"
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": [
+        "避免像聊天软件"
+      ]
+    },
+    {
+      "nodeId": "page-compose-modal",
+      "slug": "compose-modal",
+      "title": "记录此刻",
+      "htmlSrc": "pages/compose-modal.html",
+      "pageIndex": 5,
+      "stateGroupId": "state-compose",
+      "stateRole": "base",
+      "baseStatePageId": null,
+      "sharedShellContract": [
+        "外层纸张背景",
+        "顶部导航",
+        "内容容器"
+      ],
+      "mutableRegions": [
+        "模态层内容",
+        "表单 tabs 状态"
+      ],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "task-driven",
+      "businessScenario": "新增记忆与写信统一编辑弹窗",
+      "visualNorthStar": "像摊开的记事纸与信纸工具台，结构清晰、可直接填写。",
+      "compositionPattern": "overlay paper editor",
+      "continuityAnchors": [
+        "全屏模态层",
+        "纸张表单",
+        "苔绿色主按钮"
+      ],
+      "libraryRestraintMode": false,
+      "uiKitPath": null,
+      "componentPlan": [
+        "editor-modal",
+        "segmented-switch",
+        "media-preview"
+      ],
+      "imagePlan": [
+        "shared-memory-photo.png"
+      ],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": [
+        "避免后台式复杂表单"
+      ]
+    },
+    {
+      "nodeId": "page-letter-read",
+      "slug": "letter-read",
+      "title": "拆开读信",
+      "htmlSrc": "pages/letter-read.html",
+      "pageIndex": 6,
+      "stateGroupId": "state-letter-read",
+      "stateRole": "base",
+      "baseStatePageId": null,
+      "sharedShellContract": [
+        "外层纸张背景",
+        "顶部导航",
+        "内容容器"
+      ],
+      "mutableRegions": [
+        "信纸层",
+        "结尾动作区"
+      ],
+      "derivedFromHtmlSrc": null,
+      "derivationType": "original",
+      "sourcePageId": null,
+      "sourceHtmlSrc": null,
+      "pageType": "showcase",
+      "businessScenario": "阅读书信的沉浸式状态",
+      "visualNorthStar": "像真的拆开一封信，页面安静下来，阅读被置于中心。",
+      "compositionPattern": "centered paper reading stage",
+      "continuityAnchors": [
+        "信纸层",
+        "宽松宋体正文",
+        "柔和纸张阴影"
+      ],
+      "libraryRestraintMode": false,
+      "uiKitPath": null,
+      "componentPlan": [
+        "letter-paper",
+        "close-action",
+        "reply-button"
+      ],
+      "imagePlan": [],
+      "chartsRequired": false,
+      "miniProgramStyle": false,
+      "qualityRisks": [
+        "避免阅读层过暗或过厚重"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "filename": "shared-memory-photo.png",
+      "role": "supporting-content",
+      "owningPage": "shared",
+      "semanticDescription": "共同记忆里的生活照片，用于首页与档案页的主图片",
+      "status": "generated"
+    }
+  ],
+  "wiringPlan": [
+    {
+      "sourceNodeId": "page-login",
+      "domId": "login-enter",
+      "targetPageId": "page-memory-home"
+    },
+    {
+      "sourceNodeId": "page-memory-home",
+      "domId": "home-view-archive",
+      "targetPageId": "page-memory-archive"
+    },
+    {
+      "sourceNodeId": "page-memory-archive",
+      "domId": "archive-open-letters",
+      "targetPageId": "page-letters"
+    }
+  ],
+  "hiddenInteractionPlan": [
+    {
+      "sourceNodeId": "page-memory-home",
+      "domId": "home-open-letters",
+      "targetPageId": "page-letters",
+      "hideEdge": true,
+      "reason": "顶部导航快捷入口"
+    },
+    {
+      "sourceNodeId": "page-memory-home",
+      "domId": "home-open-compose",
+      "targetPageId": "page-compose-modal",
+      "hideEdge": true,
+      "reason": "记录按钮打开弹窗"
+    },
+    {
+      "sourceNodeId": "page-memory-home",
+      "domId": "home-open-letter",
+      "targetPageId": "page-letter-read",
+      "hideEdge": true,
+      "reason": "拆开未读信"
+    },
+    {
+      "sourceNodeId": "page-memory-archive",
+      "domId": "archive-open-compose",
+      "targetPageId": "page-compose-modal",
+      "hideEdge": true,
+      "reason": "添加记忆"
+    },
+    {
+      "sourceNodeId": "page-memory-archive",
+      "domId": "archive-back-home",
+      "targetPageId": "page-memory-home",
+      "hideEdge": true,
+      "reason": "返回首页"
+    },
+    {
+      "sourceNodeId": "page-letters",
+      "domId": "letters-open-compose",
+      "targetPageId": "page-compose-modal",
+      "hideEdge": true,
+      "reason": "写信"
+    },
+    {
+      "sourceNodeId": "page-letters",
+      "domId": "letters-open-read",
+      "targetPageId": "page-letter-read",
+      "hideEdge": true,
+      "reason": "阅读信件"
+    },
+    {
+      "sourceNodeId": "page-letters",
+      "domId": "letters-back-home",
+      "targetPageId": "page-memory-home",
+      "hideEdge": true,
+      "reason": "返回首页"
+    },
+    {
+      "sourceNodeId": "page-compose-modal",
+      "domId": "compose-close-home",
+      "targetPageId": "page-memory-home",
+      "hideEdge": true,
+      "reason": "关闭编辑弹窗"
+    },
+    {
+      "sourceNodeId": "page-compose-modal",
+      "domId": "compose-switch-letter",
+      "targetPageId": "page-letters",
+      "hideEdge": true,
+      "reason": "切换到书信页"
+    },
+    {
+      "sourceNodeId": "page-letter-read",
+      "domId": "letter-read-close",
+      "targetPageId": "page-letters",
+      "hideEdge": true,
+      "reason": "关闭信纸层"
+    },
+    {
+      "sourceNodeId": "page-letter-read",
+      "domId": "letter-read-reply",
+      "targetPageId": "page-compose-modal",
+      "hideEdge": true,
+      "reason": "回信"
+    }
+  ]
+}

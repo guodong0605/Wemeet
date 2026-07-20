@@ -1,0 +1,212 @@
+{
+  "data": [
+    {
+      "id": "page-login",
+      "title": "登录",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784169150000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/login.html",
+        "interactions": [
+          {
+            "domId": "login-enter",
+            "targetPageId": "page-memory-home",
+            "transitionLabel": "进入空间"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-memory-home",
+      "title": "共同记忆",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784169150000,
+      "canvasData": {
+        "x": 620,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/memory-home.html",
+        "interactions": [
+          {
+            "domId": "home-view-archive",
+            "targetPageId": "page-memory-archive",
+            "transitionLabel": "查看全部记忆"
+          },
+          {
+            "domId": "home-open-letters",
+            "targetPageId": "page-letters",
+            "hideEdge": true,
+            "transitionLabel": "前往书信"
+          },
+          {
+            "domId": "home-open-compose",
+            "targetPageId": "page-compose-modal",
+            "hideEdge": true,
+            "transitionLabel": "记录此刻"
+          },
+          {
+            "domId": "home-open-letter",
+            "targetPageId": "page-letter-read",
+            "hideEdge": true,
+            "transitionLabel": "拆开读信"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-memory-archive",
+      "title": "全部记忆",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784169150000,
+      "canvasData": {
+        "x": 1240,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/memory-archive.html",
+        "interactions": [
+          {
+            "domId": "archive-open-compose",
+            "targetPageId": "page-compose-modal",
+            "hideEdge": true,
+            "transitionLabel": "添加记忆"
+          },
+          {
+            "domId": "archive-open-letters",
+            "targetPageId": "page-letters",
+            "transitionLabel": "查看书信"
+          },
+          {
+            "domId": "archive-back-home",
+            "targetPageId": "page-memory-home",
+            "hideEdge": true,
+            "transitionLabel": "返回首页"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-letters",
+      "title": "往来书信",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784169150000,
+      "canvasData": {
+        "x": 1860,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/letters.html",
+        "interactions": [
+          {
+            "domId": "letters-open-compose",
+            "targetPageId": "page-compose-modal",
+            "hideEdge": true,
+            "transitionLabel": "写一封信"
+          },
+          {
+            "domId": "letters-open-read",
+            "targetPageId": "page-letter-read",
+            "hideEdge": true,
+            "transitionLabel": "阅读书信"
+          },
+          {
+            "domId": "letters-back-home",
+            "targetPageId": "page-memory-home",
+            "hideEdge": true,
+            "transitionLabel": "返回首页"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-compose-modal",
+      "title": "记录此刻",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784169150000,
+      "canvasData": {
+        "x": 0,
+        "y": 605,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/compose-modal.html",
+        "interactions": [
+          {
+            "domId": "compose-close-home",
+            "targetPageId": "page-memory-home",
+            "hideEdge": true,
+            "transitionLabel": "关闭弹窗"
+          },
+          {
+            "domId": "compose-switch-letter",
+            "targetPageId": "page-letters",
+            "hideEdge": true,
+            "transitionLabel": "切换到书信"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-letter-read",
+      "title": "拆开读信",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1784169150000,
+      "canvasData": {
+        "x": 620,
+        "y": 605,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/letter-read.html",
+        "interactions": [
+          {
+            "domId": "letter-read-close",
+            "targetPageId": "page-letters",
+            "hideEdge": true,
+            "transitionLabel": "收起信纸"
+          },
+          {
+            "domId": "letter-read-reply",
+            "targetPageId": "page-compose-modal",
+            "hideEdge": true,
+            "transitionLabel": "回一封信"
+          }
+        ]
+      }
+    },
+    {
+      "id": "image-001",
+      "title": "共同记忆照片",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1784169150000,
+      "canvasData": {
+        "x": 0,
+        "y": 1060
+      },
+      "devMetadata": {
+        "imageSrc": "assets/shared-memory-photo.png"
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "见字如面"
+  }
+}

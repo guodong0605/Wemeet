@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>见字如面｜共同记忆</title>
+    <style id="theme-vars">
+:root {
+  --jzr-paper: #f8f7f2;
+  --jzr-paper-deep: #f0eee6;
+  --jzr-ink: #1f211d;
+  --jzr-muted: #686b62;
+  --jzr-line: #d8d5ca;
+  --jzr-moss: #4f6345;
+  --jzr-moss-deep: #394a34;
+  --jzr-seal: #965944;
+  --jzr-white: #fffdf8;
+  --jzr-title-font: "Songti SC", STSong, SimSun, serif;
+  --jzr-body-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --jzr-radius-sm: 4px;
+  --jzr-radius-md: 8px;
+  --jzr-radius-lg: 14px;
+  --jzr-shadow-soft: 0 18px 40px rgba(31, 33, 29, 0.05);
+  --jzr-shadow-paper: 0 22px 55px rgba(57, 74, 52, 0.05);
+  --jzr-max-width: 1400px;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--jzr-body-font);
+  background: var(--jzr-paper);
+  color: var(--jzr-ink);
+}
+
+.font-title {
+  font-family: var(--jzr-title-font);
+}
+
+.font-body {
+  font-family: var(--jzr-body-font);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-muted: var(--jzr-muted);
+  }
+  @layer base {
+    body { background: var(--jzr-background); color: var(--jzr-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#">见字如面</a>
+      <nav class="nav" aria-label="主导航">
+        <a class="nav__item nav__item--active" href="#">共同记忆</a>
+        <a class="nav__item" href="#">往来书信</a>
+        <a class="nav__item" href="#">记录此刻</a>
+      </nav>
+      <div class="account-chip">当前账号｜林澄</div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <h1 class="font-title hero-title">共同记忆</h1>
+        <p class="hero-kicker">共同记忆会继续增加，信也会。</p>
+        <p class="hero-lead">我们把日子，慢慢写成一本书。</p>
+        <p class="hero-body">
+          这里留着相机里的午后、没有来得及当面说的句子、以及只写给彼此的回信。它更像一本正在续写的相册，而不是不断刷新的动态流。
+        </p>
+        <div class="hero-actions">
+          <a class="button button--primary" href="#" data-dom-id="home-open-compose">记录此刻</a>
+          <a class="button button--ghost" href="#" data-dom-id="home-open-letters">去看书信</a>
+        </div>
+        <a class="archive-link" href="#" data-dom-id="home-view-archive">查看全部记忆</a>
+      </div>
+
+      <aside class="envelope-stage" aria-label="未读信件">
+        <div class="envelope-card">
+          <div class="envelope-card__flap"></div>
+          <div class="envelope-card__paper">
+            <p class="font-title envelope-subject">未拆的信</p>
+          <p class="envelope-meta">周屿写给林澄</p>
+            <p class="envelope-preview">“昨晚路过桥边时，我突然觉得有一段话还是更适合写给你……”</p>
+          </div>
+          <button class="seal-button" type="button" data-dom-id="home-open-letter">打开信封</button>
+        </div>
+        <p class="envelope-note">这一封信到达于 22:14，还没被拆开。</p>
+      </aside>
+    </section>
+
+    <section class="memory-section">
+      <div class="section-head">
+        <h2 class="font-title section-title">最近记忆</h2>
+        <p class="section-copy">按照片、文字和视频慢慢翻页，每一条都像纸边留下的注脚。</p>
+      </div>
+
+      <div class="memory-list">
+        <article class="memory-row memory-row--photo">
+          <div class="memory-meta">
+            <p class="memory-type">图片记忆</p>
+            <p class="memory-date">六月十六日</p>
+          </div>
+          <div class="memory-main">
+            <img class="memory-photo" src="../assets/shared-memory-photo.png" alt="共同记忆里的生活照片">
+            <div class="memory-text">
+              <h3 class="font-title memory-title">晚风照片</h3>
+              <p class="memory-body">你说这张照片看起来像一页被风掀起的日记，于是我们把它放在册页最前面，提醒自己那晚的云层和笑声都是真的。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="memory-row">
+          <div class="memory-meta">
+            <p class="memory-type">文字记忆</p>
+            <p class="memory-date">六月十四日</p>
+          </div>
+          <div class="memory-main memory-main--text">
+            <div class="memory-text memory-text--note">
+              <h3 class="font-title memory-title">纸边短句</h3>
+              <p class="memory-body">“下雨的时候别急着回去，先抬头看一下窗上的倒影。”这是林澄写在备忘里的句子，后来被周屿补了一句：“我会在对面那盏灯下面等你。”</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="memory-row">
+          <div class="memory-meta">
+            <p class="memory-type">视频记忆</p>
+            <p class="memory-date">六月十二日</p>
+          </div>
+          <div class="memory-main memory-main--video">
+            <div class="video-strip" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="memory-text">
+              <h3 class="font-title memory-title">窗边片段</h3>
+              <p class="memory-body">二十七秒的视频里，桌上的信纸被风吹起了一角。没有对白，只有水烧开的声音和你在镜头外轻轻说“先别动”。</p>
+              <p class="video-duration">00:27</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>这本册页只属于林澄与周屿，记忆被分成照片、文字、视频和信，慢慢增加。</p>
+    </div>
+  </footer>
+
+  <style>
+    body {
+      min-height: 100vh;
+      background: var(--jzr-paper);
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--jzr-line);
+      background: var(--jzr-paper);
+    }
+
+    .topbar__inner,
+    .page-shell,
+    .footer__inner {
+      width: min(100% - 32px, var(--jzr-max-width));
+      margin: 0 auto;
+    }
+
+    .topbar__inner {
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand,
+    .nav__item,
+    .archive-link {
+      color: var(--jzr-ink);
+      text-decoration: none;
+    }
+
+    .brand {
+      font-family: var(--jzr-title-font);
+      font-size: 24px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      min-width: 0;
+      overflow-x: auto;
+    }
+
+    .nav__item {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      font-size: 15px;
+    }
+
+    .nav__item--active {
+      border-bottom-color: var(--jzr-moss);
+    }
+
+    .account-chip {
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 14px;
+      color: var(--jzr-muted);
+    }
+
+    .page-shell {
+      padding: 34px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--jzr-line);
+    }
+
+    .hero-kicker,
+    .section-copy,
+    .memory-body,
+    .hero-body,
+    .envelope-note,
+    .video-duration {
+      margin: 0;
+      color: var(--jzr-muted);
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    .hero-title,
+    .section-title,
+    .memory-title {
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .hero-title {
+      margin-top: 12px;
+      font-size: clamp(30px, 4vw, 48px);
+      text-wrap: balance;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .hero-lead {
+      margin: 16px 0 0;
+      font-size: 20px;
+      line-height: 1.85;
+      max-width: 34rem;
+    }
+
+    .hero-body {
+      margin-top: 18px;
+      max-width: 38rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .button {
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: var(--jzr-radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      text-decoration: none;
+      font-size: 15px;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .button--primary {
+      background: var(--jzr-moss);
+      color: var(--jzr-white);
+      border: 1px solid var(--jzr-moss);
+    }
+
+    .button--ghost {
+      background: transparent;
+      color: var(--jzr-ink);
+      border: 1px solid var(--jzr-line);
+    }
+
+    .button:hover,
+    .button:focus-visible,
+    .archive-link:hover,
+    .archive-link:focus-visible,
+    .seal-button:hover,
+    .seal-button:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .archive-link {
+      display: inline-flex;
+      margin-top: 22px;
+      border-bottom: 1px solid var(--jzr-moss);
+      padding-bottom: 6px;
+      font-size: 15px;
+      white-space: nowrap;
+      transition: transform 180ms ease;
+    }
+
+    .envelope-stage {
+      padding-top: 16px;
+    }
+
+    .envelope-card {
+      background: color-mix(in srgb, var(--jzr-paper-deep) 84%, var(--jzr-white) 16%);
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-md);
+      padding: 34px 28px 28px;
+      position: relative;
+      box-shadow: var(--jzr-shadow-paper);
+      overflow: hidden;
+    }
+
+    .envelope-card__flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 120px;
+      background:
+        linear-gradient(145deg, color-mix(in srgb, var(--jzr-paper) 70%, var(--jzr-paper-deep) 30%) 0%, var(--jzr-paper) 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid var(--jzr-line);
+    }
+
+    .envelope-card__paper {
+      position: relative;
+      z-index: 1;
+      margin-top: 36px;
+      background: var(--jzr-white);
+      border: 1px solid color-mix(in srgb, var(--jzr-line) 85%, var(--jzr-paper) 15%);
+      border-radius: var(--jzr-radius-sm);
+      padding: 28px 24px 74px;
+    }
+
+    .envelope-meta,
+    .memory-type,
+    .memory-date {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--jzr-muted);
+    }
+
+    .envelope-subject {
+      margin: 14px 0 0;
+      font-size: 28px;
+    }
+
+    .envelope-preview {
+      margin: 12px 0 0;
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--jzr-ink);
+    }
+
+    .seal-button {
+      position: absolute;
+      right: 24px;
+      bottom: 22px;
+      width: 96px;
+      height: 96px;
+      border-radius: 9999px;
+      border: 0;
+      background: var(--jzr-seal);
+      color: var(--jzr-white);
+      font-size: 15px;
+      font-family: var(--jzr-body-font);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 180ms ease, background-color 180ms ease;
+    }
+
+    .envelope-note {
+      margin-top: 14px;
+    }
+
+    .memory-section {
+      padding-top: 34px;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      font-size: 28px;
+    }
+
+    .memory-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .memory-row {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 18px;
+      padding: 22px 0;
+      border-top: 1px solid var(--jzr-line);
+    }
+
+    .memory-row:last-child {
+      border-bottom: 1px solid var(--jzr-line);
+    }
+
+    .memory-main {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .memory-main--text,
+    .memory-main--video {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .memory-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--jzr-radius-sm);
+      display: block;
+    }
+
+    .memory-text {
+      min-width: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .memory-text--note {
+      padding-left: 22px;
+      border-left: 1px solid var(--jzr-line);
+    }
+
+    .memory-title {
+      font-size: 22px;
+    }
+
+    .video-strip {
+      min-height: 92px;
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-sm);
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      background: color-mix(in srgb, var(--jzr-moss) 6%, var(--jzr-white) 94%);
+    }
+
+    .video-strip span {
+      border-radius: var(--jzr-radius-sm);
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--jzr-paper-deep) 90%, var(--jzr-paper) 10%) 0%, color-mix(in srgb, var(--jzr-moss) 16%, var(--jzr-paper) 84%) 100%);
+      min-height: 72px;
+    }
+
+    .video-duration {
+      color: var(--jzr-seal);
+    }
+
+    .footer {
+      border-top: 1px solid var(--jzr-line);
+      padding: 20px 0 32px;
+    }
+
+    .footer__inner p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--jzr-muted);
+    }
+
+    @media (max-width: 960px) {
+      .topbar__inner {
+        grid-template-columns: 1fr;
+        justify-items: start;
+        padding: 14px 0;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .hero-grid,
+      .memory-row,
+      .memory-main {
+        grid-template-columns: 1fr;
+      }
+
+      .envelope-stage {
+        padding-top: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar__inner,
+      .page-shell,
+      .footer__inner {
+        width: min(100% - 24px, var(--jzr-max-width));
+      }
+
+      .brand {
+        font-size: 22px;
+      }
+
+      .nav {
+        width: 100%;
+        gap: 18px;
+      }
+
+      .account-chip,
+      .button,
+      .archive-link {
+        width: 100%;
+      }
+
+      .button {
+        justify-content: center;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .envelope-card {
+        padding: 26px 18px 24px;
+      }
+
+      .seal-button {
+        position: static;
+        margin-top: 16px;
+        width: 100%;
+        height: 48px;
+        border-radius: var(--jzr-radius-md);
+      }
+
+      .envelope-card__paper {
+        padding: 22px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .button,
+      .archive-link,
+      .seal-button {
+        transition-duration: 0.01ms;
+        transform: none !important;
+      }
+    }
+  </style>
+</body>
+</html>

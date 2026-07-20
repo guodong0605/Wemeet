@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>见字如面｜登录</title>
+    <style id="theme-vars">
+:root {
+  --jzr-paper: #f8f7f2;
+  --jzr-paper-deep: #f0eee6;
+  --jzr-ink: #1f211d;
+  --jzr-muted: #686b62;
+  --jzr-line: #d8d5ca;
+  --jzr-moss: #4f6345;
+  --jzr-moss-deep: #394a34;
+  --jzr-seal: #965944;
+  --jzr-white: #fffdf8;
+  --jzr-title-font: "Songti SC", STSong, SimSun, serif;
+  --jzr-body-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --jzr-radius-sm: 4px;
+  --jzr-radius-md: 8px;
+  --jzr-radius-lg: 14px;
+  --jzr-shadow-soft: 0 18px 40px rgba(31, 33, 29, 0.05);
+  --jzr-shadow-paper: 0 22px 55px rgba(57, 74, 52, 0.05);
+  --jzr-max-width: 1400px;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--jzr-body-font);
+  background: var(--jzr-paper);
+  color: var(--jzr-ink);
+}
+
+.font-title {
+  font-family: var(--jzr-title-font);
+}
+
+.font-body {
+  font-family: var(--jzr-body-font);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-muted: var(--jzr-muted);
+  }
+  @layer base {
+    body { background: var(--jzr-background); color: var(--jzr-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body>
+  <main class="login-page">
+    <section class="login-layout">
+      <aside class="login-story">
+        <div class="story-copy">
+          <h1 class="font-title story-title">慢慢抵达</h1>
+          <p class="story-brand">见字如面</p>
+          <p class="story-lead">有些话，适合慢一点抵达。</p>
+          <p class="story-body">
+            这里不追求热闹，也不急着回应。林澄和周屿把共同的记忆、尚未寄出的心事、已经写下的信，都安静地留在同一本册页里。
+          </p>
+        </div>
+        <div class="story-note">
+          <span class="story-note__label">今日页边</span>
+          <p>适合留下照片、句子、短短的视频，也适合在夜里写下一封只给对方看的信。</p>
+        </div>
+      </aside>
+
+      <section class="login-panel" aria-label="登录面板">
+        <div class="panel-head">
+          <h2 class="font-title panel-title">登录</h2>
+          <p class="panel-copy">先选一个名字，再输入四位密码。</p>
+        </div>
+
+        <div class="account-group" role="list" aria-label="账号选择">
+          <button class="account-card account-card--active" type="button" aria-pressed="true">
+            <span class="account-card__name">林澄</span>
+            <span class="account-card__meta">保留了每一次相册注记</span>
+          </button>
+          <button class="account-card" type="button" aria-pressed="false">
+            <span class="account-card__name">周屿</span>
+            <span class="account-card__meta">把信纸与晚风一起存档</span>
+          </button>
+        </div>
+
+        <form class="pin-form">
+          <label class="pin-label" for="pin-1">四位密码</label>
+          <div class="pin-row">
+            <input id="pin-1" class="pin-cell" type="password" inputmode="numeric" maxlength="1" value="2" aria-label="密码第一位">
+            <input class="pin-cell" type="password" inputmode="numeric" maxlength="1" value="0" aria-label="密码第二位">
+            <input class="pin-cell" type="password" inputmode="numeric" maxlength="1" value="2" aria-label="密码第三位">
+            <input class="pin-cell" type="password" inputmode="numeric" maxlength="1" value="4" aria-label="密码第四位">
+          </div>
+          <p class="pin-hint">如果忘记了密码，就回想一下第一次一起拍照的年份。</p>
+          <button class="enter-button" type="button" data-dom-id="login-enter">进入</button>
+        </form>
+
+        <footer class="panel-footer">
+          <p>这不是公开空间，只有两个人会看到这里的每一页。</p>
+        </footer>
+      </section>
+    </section>
+  </main>
+
+  <style>
+    body {
+      min-height: 100vh;
+    }
+
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--jzr-paper) 92%, var(--jzr-paper-deep) 8%) 0%, var(--jzr-paper) 100%);
+    }
+
+    .login-layout {
+      width: min(100%, var(--jzr-max-width));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      min-height: 100vh;
+    }
+
+    .login-story {
+      background: var(--jzr-moss-deep);
+      color: var(--jzr-white);
+      padding: clamp(32px, 5vw, 72px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-story::after {
+      content: "";
+      position: absolute;
+      right: 28px;
+      bottom: 28px;
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at center, color-mix(in srgb, var(--jzr-seal) 72%, var(--jzr-paper) 28%) 0 44%, transparent 45%);
+      opacity: 0.9;
+    }
+
+    .story-copy,
+    .story-note {
+      position: relative;
+      z-index: 1;
+    }
+
+    .story-brand,
+    .story-note__label {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-family: var(--jzr-body-font);
+    }
+
+    .story-title {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.2;
+      text-wrap: balance;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .story-lead,
+    .story-body,
+    .story-note p,
+    .panel-copy,
+    .pin-hint,
+    .panel-footer p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.9;
+      color: color-mix(in srgb, currentColor 82%, var(--jzr-paper) 18%);
+    }
+
+    .story-brand {
+      margin-top: 14px;
+      color: color-mix(in srgb, var(--jzr-paper) 80%, transparent);
+    }
+
+    .story-lead {
+      margin-top: 18px;
+      font-size: 19px;
+      color: var(--jzr-white);
+    }
+
+    .story-body {
+      margin-top: 16px;
+      max-width: 34rem;
+    }
+
+    .story-note {
+      border-top: 1px solid color-mix(in srgb, var(--jzr-paper) 18%, transparent);
+      padding-top: 18px;
+      max-width: 28rem;
+    }
+
+    .story-note p {
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .login-panel {
+      padding: clamp(28px, 4vw, 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+      background: var(--jzr-paper);
+    }
+
+    .panel-head,
+    .panel-footer {
+      border-bottom: 1px solid var(--jzr-line);
+      padding-bottom: 20px;
+    }
+
+    .panel-footer {
+      border-bottom: 0;
+      border-top: 1px solid var(--jzr-line);
+      padding-bottom: 0;
+      padding-top: 18px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .panel-copy {
+      margin-top: 10px;
+      color: var(--jzr-muted);
+    }
+
+    .account-group {
+      display: grid;
+      gap: 12px;
+    }
+
+    .account-card {
+      border: 1px solid var(--jzr-line);
+      background: var(--jzr-white);
+      border-radius: var(--jzr-radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .account-card:hover,
+    .account-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--jzr-moss);
+      outline: none;
+    }
+
+    .account-card--active {
+      background: color-mix(in srgb, var(--jzr-moss) 7%, var(--jzr-white) 93%);
+      border-color: var(--jzr-moss);
+    }
+
+    .account-card__name {
+      font-size: 20px;
+      line-height: 1.2;
+      font-family: var(--jzr-title-font);
+    }
+
+    .account-card__meta {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--jzr-muted);
+    }
+
+    .pin-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .pin-label {
+      font-size: 15px;
+      color: var(--jzr-ink);
+    }
+
+    .pin-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    .pin-cell {
+      height: 52px;
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-sm);
+      background: var(--jzr-white);
+      text-align: center;
+      font-size: 24px;
+      font-family: var(--jzr-body-font);
+      color: var(--jzr-ink);
+    }
+
+    .pin-cell:focus-visible {
+      border-color: var(--jzr-moss);
+      outline: 1px solid var(--jzr-moss);
+      outline-offset: 1px;
+    }
+
+    .pin-hint {
+      color: var(--jzr-muted);
+      max-width: 30rem;
+    }
+
+    .enter-button {
+      min-height: 52px;
+      width: fit-content;
+      padding: 0 28px;
+      border: 0;
+      border-radius: var(--jzr-radius-md);
+      background: var(--jzr-moss);
+      color: var(--jzr-white);
+      font-size: 15px;
+      font-family: var(--jzr-body-font);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 180ms ease, background-color 180ms ease;
+    }
+
+    .enter-button:hover,
+    .enter-button:focus-visible {
+      background: var(--jzr-moss-deep);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    @media (max-width: 900px) {
+      .login-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .login-story,
+      .login-panel {
+        min-height: auto;
+      }
+
+      .story-note {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .login-panel {
+        gap: 22px;
+      }
+
+      .pin-row {
+        max-width: none;
+      }
+
+      .enter-button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .account-card,
+      .enter-button {
+        transition-duration: 0.01ms;
+        transform: none !important;
+      }
+    }
+  </style>
+</body>
+</html>

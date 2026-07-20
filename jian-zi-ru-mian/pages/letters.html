@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>见字如面｜往来书信</title>
+    <style id="theme-vars">
+:root {
+  --jzr-paper: #f8f7f2;
+  --jzr-paper-deep: #f0eee6;
+  --jzr-ink: #1f211d;
+  --jzr-muted: #686b62;
+  --jzr-line: #d8d5ca;
+  --jzr-moss: #4f6345;
+  --jzr-moss-deep: #394a34;
+  --jzr-seal: #965944;
+  --jzr-white: #fffdf8;
+  --jzr-title-font: "Songti SC", STSong, SimSun, serif;
+  --jzr-body-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --jzr-radius-sm: 4px;
+  --jzr-radius-md: 8px;
+  --jzr-radius-lg: 14px;
+  --jzr-shadow-soft: 0 18px 40px rgba(31, 33, 29, 0.05);
+  --jzr-shadow-paper: 0 22px 55px rgba(57, 74, 52, 0.05);
+  --jzr-max-width: 1400px;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--jzr-body-font);
+  background: var(--jzr-paper);
+  color: var(--jzr-ink);
+}
+
+.font-title {
+  font-family: var(--jzr-title-font);
+}
+
+.font-body {
+  font-family: var(--jzr-body-font);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-muted: var(--jzr-muted);
+  }
+  @layer base {
+    body { background: var(--jzr-background); color: var(--jzr-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#">见字如面</a>
+      <nav class="nav" aria-label="主导航">
+        <a class="nav__item" href="#">共同记忆</a>
+        <a class="nav__item nav__item--active" href="#">往来书信</a>
+      </nav>
+      <button class="write-button" type="button" data-dom-id="letters-open-compose">写一封信</button>
+    </div>
+  </header>
+
+  <main class="letters-page">
+    <section class="letters-hero">
+      <div class="letters-hero__copy">
+        <h1 class="font-title hero-title">往来书信</h1>
+        <p class="hero-lead">这不是聊天记录，而是一封封被认真放好的信。</p>
+      </div>
+      <a class="back-link" href="#" data-dom-id="letters-back-home">返回首页</a>
+    </section>
+
+    <section class="letters-grid">
+      <article class="letter-column">
+        <div class="column-head">
+          <h2 class="font-title column-title">收到的信</h2>
+          <p class="column-copy">每一封来信都保留了原来的时间和语气。</p>
+        </div>
+
+        <div class="letter-list">
+          <article class="letter-item letter-item--unread">
+            <h3 class="font-title letter-title">桥边夜风</h3>
+            <div class="letter-item__top">
+              <div class="letter-identity">
+                <span class="status-dot" aria-hidden="true"></span>
+                <p class="letter-from">来自 周屿</p>
+              </div>
+              <p class="letter-date">六月十六日</p>
+            </div>
+            <p class="letter-body">昨晚路过桥边时，我忽然觉得有一段话还是更适合写给你，所以在回家前先停下来，把它写在了纸上。</p>
+            <div class="letter-item__actions">
+              <a class="item-link" href="#" data-dom-id="letters-open-read">拆开读</a>
+            </div>
+          </article>
+
+          <article class="letter-item">
+            <h3 class="font-title letter-title">雨前清单</h3>
+            <div class="letter-item__top">
+              <div class="letter-identity">
+                <p class="letter-from">来自 周屿</p>
+              </div>
+              <p class="letter-date">六月十日</p>
+            </div>
+            <p class="letter-body">你让我把下次散步时要做的三件小事写下来，于是它后来真的成了一封很轻的提醒信。</p>
+          </article>
+        </div>
+      </article>
+
+      <article class="letter-column">
+        <div class="column-head">
+          <h2 class="font-title column-title">寄出的信</h2>
+          <p class="column-copy">写出去的信也会被整齐保存，不会被后来的消息挤走。</p>
+        </div>
+
+        <div class="letter-list">
+          <article class="letter-item">
+            <h3 class="font-title letter-title">灯下回信</h3>
+            <div class="letter-item__top">
+              <div class="letter-identity">
+                <p class="letter-from">写给 周屿</p>
+              </div>
+              <p class="letter-date">六月十五日</p>
+            </div>
+            <p class="letter-body">林澄把晚归那天没来得及说的谢谢写成了一封短短的回信，放在了新一页纸里。</p>
+          </article>
+
+          <article class="letter-item">
+            <h3 class="font-title letter-title">借你一晚</h3>
+            <div class="letter-item__top">
+              <div class="letter-identity">
+                <p class="letter-from">写给 周屿</p>
+              </div>
+              <p class="letter-date">六月八日</p>
+            </div>
+            <p class="letter-body">“如果今晚风很大，就把晚风和安静都借给你。”这句被写在信尾，后来也成了记忆页里的边注。</p>
+          </article>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>书信被分成收件与寄件两叠，未读只用一枚火漆红标记，其他部分保持安静。</p>
+    </div>
+  </footer>
+
+  <nav class="mobile-tabbar" aria-label="移动端导航">
+    <a class="mobile-tabbar__item" href="#">共同记忆</a>
+    <a class="mobile-tabbar__item mobile-tabbar__item--active" href="#">往来书信</a>
+    <a class="mobile-tabbar__item" href="#">写一封信</a>
+  </nav>
+
+  <style>
+    body {
+      background: var(--jzr-paper);
+    }
+
+    .topbar,
+    .footer {
+      background: var(--jzr-paper);
+      border-bottom: 1px solid var(--jzr-line);
+    }
+
+    .footer {
+      border-bottom: 0;
+      border-top: 1px solid var(--jzr-line);
+      padding-bottom: 92px;
+    }
+
+    .topbar__inner,
+    .letters-page,
+    .footer__inner {
+      width: min(100% - 32px, var(--jzr-max-width));
+      margin: 0 auto;
+    }
+
+    .topbar__inner {
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .brand,
+    .nav__item,
+    .back-link,
+    .item-link,
+    .mobile-tabbar__item {
+      color: var(--jzr-ink);
+      text-decoration: none;
+    }
+
+    .brand {
+      font-family: var(--jzr-title-font);
+      font-size: 24px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      overflow-x: auto;
+    }
+
+    .nav__item {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      font-size: 15px;
+    }
+
+    .nav__item--active {
+      border-bottom-color: var(--jzr-moss);
+    }
+
+    .write-button,
+    .back-link,
+    .item-link {
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: var(--jzr-radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 15px;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .write-button {
+      border: 1px solid var(--jzr-moss);
+      background: var(--jzr-moss);
+      color: var(--jzr-white);
+      font-family: var(--jzr-body-font);
+      cursor: pointer;
+    }
+
+    .back-link,
+    .item-link {
+      border: 1px solid var(--jzr-line);
+      background: transparent;
+    }
+
+    .write-button:hover,
+    .write-button:focus-visible,
+    .back-link:hover,
+    .back-link:focus-visible,
+    .item-link:hover,
+    .item-link:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .letters-page {
+      padding: 30px 0 56px;
+    }
+
+    .letters-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: end;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--jzr-line);
+    }
+
+    .hero-title,
+    .column-title,
+    .letter-title {
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4vw, 46px);
+      text-wrap: balance;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .hero-lead,
+    .column-copy,
+    .letter-body,
+    .footer__inner p,
+    .letter-date,
+    .letter-from {
+      margin: 0;
+      line-height: 1.9;
+      font-size: 16px;
+      color: var(--jzr-muted);
+    }
+
+    .hero-lead {
+      margin-top: 14px;
+      max-width: 34rem;
+    }
+
+    .letters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      padding-top: 28px;
+    }
+
+    .letter-column {
+      min-width: 0;
+      display: grid;
+      gap: 18px;
+    }
+
+    .column-head {
+      border-bottom: 1px solid var(--jzr-line);
+      padding-bottom: 16px;
+    }
+
+    .column-title {
+      font-size: 28px;
+    }
+
+    .column-copy {
+      margin-top: 10px;
+    }
+
+    .letter-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .letter-item {
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-md);
+      background: color-mix(in srgb, var(--jzr-paper) 84%, var(--jzr-white) 16%);
+      padding: 18px 18px 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .letter-item--unread {
+      border-color: color-mix(in srgb, var(--jzr-seal) 50%, var(--jzr-line) 50%);
+      background: color-mix(in srgb, var(--jzr-seal) 5%, var(--jzr-white) 95%);
+    }
+
+    .letter-item__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .letter-identity {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: var(--jzr-seal);
+      flex: 0 0 auto;
+    }
+
+    .letter-title {
+      font-size: 23px;
+    }
+
+    .letter-body {
+      color: var(--jzr-ink);
+    }
+
+    .letter-item__actions {
+      display: flex;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .footer__inner {
+      padding: 20px 0 32px;
+    }
+
+    .mobile-tabbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--jzr-line);
+      background: color-mix(in srgb, var(--jzr-paper) 90%, var(--jzr-white) 10%);
+      backdrop-filter: blur(10px);
+    }
+
+    .mobile-tabbar__item {
+      min-height: 60px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 14px;
+      border-top: 2px solid transparent;
+    }
+
+    .mobile-tabbar__item--active {
+      border-top-color: var(--jzr-moss);
+    }
+
+    @media (max-width: 960px) {
+      .topbar__inner,
+      .letters-hero,
+      .letters-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar__inner {
+        padding: 14px 0;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+
+      .topbar__inner,
+      .letters-page,
+      .footer__inner {
+        width: min(100% - 24px, var(--jzr-max-width));
+      }
+
+      .nav,
+      .write-button,
+      .back-link {
+        width: 100%;
+      }
+
+      .write-button,
+      .back-link {
+        justify-content: center;
+      }
+
+      .mobile-tabbar {
+        display: grid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .write-button,
+      .back-link,
+      .item-link {
+        transition-duration: 0.01ms;
+        transform: none !important;
+      }
+    }
+  </style>
+</body>
+</html>

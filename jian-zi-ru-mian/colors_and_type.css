@@ -1,0 +1,38 @@
+:root {
+  --jzr-paper: #f8f7f2;
+  --jzr-paper-deep: #f0eee6;
+  --jzr-ink: #1f211d;
+  --jzr-muted: #686b62;
+  --jzr-line: #d8d5ca;
+  --jzr-moss: #4f6345;
+  --jzr-moss-deep: #394a34;
+  --jzr-seal: #965944;
+  --jzr-white: #fffdf8;
+  --jzr-title-font: "Songti SC", STSong, SimSun, serif;
+  --jzr-body-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --jzr-radius-sm: 4px;
+  --jzr-radius-md: 8px;
+  --jzr-radius-lg: 14px;
+  --jzr-shadow-soft: 0 18px 40px rgba(31, 33, 29, 0.05);
+  --jzr-shadow-paper: 0 22px 55px rgba(57, 74, 52, 0.05);
+  --jzr-max-width: 1400px;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--jzr-body-font);
+  background: var(--jzr-paper);
+  color: var(--jzr-ink);
+}
+
+.font-title {
+  font-family: var(--jzr-title-font);
+}
+
+.font-body {
+  font-family: var(--jzr-body-font);
+}

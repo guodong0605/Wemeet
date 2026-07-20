@@ -1,0 +1,121 @@
+{
+  "root": {
+    "nodeId": "gen-project-shell",
+    "kind": "project-shell",
+    "pageIds": [
+      "page-login",
+      "page-memory-home",
+      "page-memory-archive",
+      "page-letters",
+      "page-compose-modal",
+      "page-letter-read"
+    ],
+    "output": "partials/project-shell.html",
+    "sharedRegions": [
+      "brand top bar",
+      "paper background",
+      "content wrapper"
+    ],
+    "privateRegions": [],
+    "mutableSlots": [
+      "activeNavItem",
+      "pageTitle",
+      "heroState"
+    ],
+    "status": "generated",
+    "children": [
+      {
+        "nodeId": "gen-page-login",
+        "kind": "page-leaf",
+        "pageIds": [
+          "page-login"
+        ],
+        "output": "pages/login.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "login split hero"
+        ],
+        "mutableSlots": [],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-memory-home",
+        "kind": "page-leaf",
+        "pageIds": [
+          "page-memory-home"
+        ],
+        "output": "pages/memory-home.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "welcome hero",
+          "unread envelope",
+          "recent memories"
+        ],
+        "mutableSlots": [],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-memory-archive",
+        "kind": "page-leaf",
+        "pageIds": [
+          "page-memory-archive"
+        ],
+        "output": "pages/memory-archive.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "archive list"
+        ],
+        "mutableSlots": [],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-letters",
+        "kind": "page-leaf",
+        "pageIds": [
+          "page-letters"
+        ],
+        "output": "pages/letters.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "inbox outbox columns"
+        ],
+        "mutableSlots": [],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-compose-modal",
+        "kind": "page-leaf",
+        "pageIds": [
+          "page-compose-modal"
+        ],
+        "output": "pages/compose-modal.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "compose modal overlay"
+        ],
+        "mutableSlots": [],
+        "status": "generated",
+        "children": []
+      },
+      {
+        "nodeId": "gen-page-letter-read",
+        "kind": "page-leaf",
+        "pageIds": [
+          "page-letter-read"
+        ],
+        "output": "pages/letter-read.html",
+        "sharedRegions": [],
+        "privateRegions": [
+          "letter reading overlay"
+        ],
+        "mutableSlots": [],
+        "status": "generated",
+        "children": []
+      }
+    ]
+  }
+}

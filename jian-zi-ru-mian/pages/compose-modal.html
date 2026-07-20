@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>见字如面｜记录此刻</title>
+    <style id="theme-vars">
+:root {
+  --jzr-paper: #f8f7f2;
+  --jzr-paper-deep: #f0eee6;
+  --jzr-ink: #1f211d;
+  --jzr-muted: #686b62;
+  --jzr-line: #d8d5ca;
+  --jzr-moss: #4f6345;
+  --jzr-moss-deep: #394a34;
+  --jzr-seal: #965944;
+  --jzr-white: #fffdf8;
+  --jzr-title-font: "Songti SC", STSong, SimSun, serif;
+  --jzr-body-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --jzr-radius-sm: 4px;
+  --jzr-radius-md: 8px;
+  --jzr-radius-lg: 14px;
+  --jzr-shadow-soft: 0 18px 40px rgba(31, 33, 29, 0.05);
+  --jzr-shadow-paper: 0 22px 55px rgba(57, 74, 52, 0.05);
+  --jzr-max-width: 1400px;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--jzr-body-font);
+  background: var(--jzr-paper);
+  color: var(--jzr-ink);
+}
+
+.font-title {
+  font-family: var(--jzr-title-font);
+}
+
+.font-body {
+  font-family: var(--jzr-body-font);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-muted: var(--jzr-muted);
+  }
+  @layer base {
+    body { background: var(--jzr-background); color: var(--jzr-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body>
+  <div class="page-context">
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#">见字如面</a>
+        <nav class="nav" aria-label="主导航">
+          <a class="nav__item" href="#">共同记忆</a>
+          <a class="nav__item" href="#">往来书信</a>
+          <a class="nav__item nav__item--active" href="#">记录此刻</a>
+        </nav>
+        <a class="close-link" href="#" data-dom-id="compose-close-home">关闭</a>
+      </div>
+    </header>
+
+    <main class="background-stage">
+      <section class="background-hero">
+        <div class="background-copy">
+          <h1 class="font-title background-title">记录此刻</h1>
+          <p class="background-lead">背景仍然保留了共同记忆的首页脉络，只是在上面摊开了一张新的纸。</p>
+        </div>
+        <div class="background-memory">
+          <img src="../assets/shared-memory-photo.png" alt="共同记忆里的生活照片">
+          <div>
+            <p class="font-title background-memory__title">晚风一页</p>
+            <p class="background-memory__type">最近照片</p>
+            <p class="background-memory__copy">照片会继续留在底层，提醒这张新纸是接着旧日子写下去的。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" aria-hidden="true"></div>
+
+  <section class="compose-modal" aria-label="记录与写信">
+    <div class="compose-modal__head">
+      <div>
+        <h2 class="font-title modal-title">新纸一页</h2>
+        <p class="modal-copy">同一套结构可以写记忆，也可以写一封信。</p>
+      </div>
+      <a class="ghost-link" href="#" data-dom-id="compose-switch-letter">去书信页</a>
+    </div>
+
+    <div class="tab-row" role="tablist" aria-label="编辑类型">
+      <button class="tab-row__item tab-row__item--active" type="button" role="tab" aria-selected="true">记录记忆</button>
+      <button class="tab-row__item" type="button" role="tab" aria-selected="false">写一封信</button>
+    </div>
+
+    <div class="compose-body">
+      <section class="preview-area">
+        <h3 class="font-title area-title">内容预览</h3>
+        <div class="preview-list">
+          <article class="preview-card preview-card--selected">
+            <div class="preview-card__media">
+              <img src="../assets/shared-memory-photo.png" alt="记忆照片预览">
+            </div>
+            <div class="preview-card__copy">
+              <p class="font-title preview-title">晚风照片</p>
+              <p class="preview-type">照片</p>
+              <p class="preview-body">上传后的照片会被排入共同记忆，也可以成为信里的插图。</p>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <div class="preview-card__icon">字</div>
+            <div class="preview-card__copy">
+              <p class="font-title preview-title">纸边短句</p>
+              <p class="preview-type">文字</p>
+              <p class="preview-body">一句话也可以保存，像写在页边的注脚，不必凑成完整文章。</p>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <div class="preview-card__icon">影</div>
+            <div class="preview-card__copy">
+              <p class="font-title preview-title">窗边片段</p>
+              <p class="preview-type">视频</p>
+              <p class="preview-body">视频仍然以简洁的条目展示，不会把页面变成信息流。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="form-area">
+        <h3 class="font-title area-title">写下内容</h3>
+        <form class="form-grid">
+          <label class="field">
+            <span class="field-label">标题</span>
+            <input type="text" value="晚风之后" aria-label="标题">
+          </label>
+
+          <label class="field">
+            <span class="field-label">写给谁</span>
+            <input type="text" value="周屿" aria-label="收信人">
+          </label>
+
+          <label class="field field--wide">
+            <span class="field-label">正文</span>
+            <textarea rows="7" aria-label="正文">今天的风很像上次你说的那种风，先把照片留下，再慢慢补一句回信。</textarea>
+          </label>
+
+          <div class="field field--wide field--stacked">
+            <span class="field-label">附带内容</span>
+            <div class="attachment-strip">
+              <span class="attachment-chip">照片 1 张</span>
+              <span class="attachment-chip">视频 1 段</span>
+              <span class="attachment-chip">文字草稿</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button--primary" type="button">保存</button>
+            <button class="button button--ghost" type="button">暂存</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>无论写记忆还是写信，都只会落到两个人共同查看的纸页里，不会变成后台抽屉。</p>
+    </div>
+  </footer>
+
+  <style>
+    body {
+      background: var(--jzr-paper);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .topbar,
+    .footer {
+      background: var(--jzr-paper);
+      border-bottom: 1px solid var(--jzr-line);
+    }
+
+    .footer {
+      border-bottom: 0;
+      border-top: 1px solid var(--jzr-line);
+    }
+
+    .topbar__inner,
+    .background-stage,
+    .footer__inner {
+      width: min(100% - 32px, var(--jzr-max-width));
+      margin: 0 auto;
+    }
+
+    .topbar__inner {
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .brand,
+    .nav__item,
+    .close-link,
+    .ghost-link {
+      text-decoration: none;
+      color: var(--jzr-ink);
+    }
+
+    .brand {
+      font-family: var(--jzr-title-font);
+      font-size: 24px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      overflow-x: auto;
+    }
+
+    .nav__item {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      font-size: 15px;
+    }
+
+    .nav__item--active {
+      border-bottom-color: var(--jzr-moss);
+    }
+
+    .close-link,
+    .ghost-link {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 15px;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .close-link:hover,
+    .close-link:focus-visible,
+    .ghost-link:hover,
+    .ghost-link:focus-visible,
+    .button:hover,
+    .button:focus-visible,
+    .tab-row__item:hover,
+    .tab-row__item:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .background-stage {
+      padding: 30px 0 140px;
+      position: relative;
+      z-index: 0;
+    }
+
+    .background-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.85fr);
+      gap: 24px;
+      align-items: start;
+      padding: 26px 0 0;
+    }
+
+    .background-title,
+    .modal-title,
+    .area-title,
+    .preview-title,
+    .background-memory__title {
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .background-title {
+      font-size: clamp(30px, 4vw, 46px);
+      text-wrap: balance;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .background-lead,
+    .background-memory__type,
+    .background-memory__copy,
+    .modal-copy,
+    .preview-body,
+    .preview-type,
+    .field-label,
+    .footer__inner p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--jzr-muted);
+    }
+
+    .background-lead {
+      margin-top: 14px;
+      max-width: 34rem;
+    }
+
+    .background-memory {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: 16px;
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-md);
+      padding: 16px;
+      background: color-mix(in srgb, var(--jzr-paper) 82%, var(--jzr-white) 18%);
+    }
+
+    .background-memory img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--jzr-radius-sm);
+    }
+
+    .background-memory__title {
+      margin-top: 8px;
+      font-size: 24px;
+    }
+
+    .background-memory__copy {
+      margin-top: 8px;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: color-mix(in srgb, var(--jzr-moss-deep) 18%, transparent);
+      backdrop-filter: blur(6px);
+      z-index: 1;
+    }
+
+    .compose-modal {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(100% - 32px, 1120px);
+      max-height: calc(100vh - 48px);
+      overflow: auto;
+      background: var(--jzr-white);
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-md);
+      box-shadow: var(--jzr-shadow-paper);
+      padding: 28px;
+      z-index: 2;
+    }
+
+    .compose-modal__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--jzr-line);
+    }
+
+    .modal-title {
+      font-size: 30px;
+    }
+
+    .modal-copy {
+      margin-top: 10px;
+    }
+
+    .tab-row {
+      display: inline-flex;
+      gap: 10px;
+      padding: 18px 0 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-row__item {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-md);
+      background: transparent;
+      font-size: 15px;
+      font-family: var(--jzr-body-font);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .tab-row__item--active {
+      border-color: var(--jzr-moss);
+      background: color-mix(in srgb, var(--jzr-moss) 8%, var(--jzr-white) 92%);
+    }
+
+    .compose-body {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.8fr) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .preview-area,
+    .form-area {
+      min-width: 0;
+    }
+
+    .area-title {
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    .preview-list,
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .preview-card {
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-md);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 14px;
+      background: color-mix(in srgb, var(--jzr-paper) 80%, var(--jzr-white) 20%);
+    }
+
+    .preview-card--selected {
+      border-color: var(--jzr-moss);
+    }
+
+    .preview-card__media img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--jzr-radius-sm);
+    }
+
+    .preview-card__icon {
+      min-height: 92px;
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--jzr-title-font);
+      font-size: 28px;
+      background: color-mix(in srgb, var(--jzr-moss) 6%, var(--jzr-paper) 94%);
+      color: var(--jzr-moss-deep);
+    }
+
+    .preview-card__copy {
+      min-width: 0;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .preview-title {
+      font-size: 22px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field--wide {
+      grid-column: 1 / -1;
+    }
+
+    .field--stacked {
+      padding-top: 6px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-sm);
+      background: var(--jzr-paper);
+      color: var(--jzr-ink);
+      padding: 12px 14px;
+      font: 16px/1.8 var(--jzr-body-font);
+      box-sizing: border-box;
+    }
+
+    input {
+      min-height: 48px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 180px;
+    }
+
+    input:focus-visible,
+    textarea:focus-visible {
+      border-color: var(--jzr-moss);
+      outline: 1px solid var(--jzr-moss);
+      outline-offset: 1px;
+    }
+
+    .attachment-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .attachment-chip {
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 14px;
+      color: var(--jzr-muted);
+      background: color-mix(in srgb, var(--jzr-paper-deep) 70%, var(--jzr-white) 30%);
+    }
+
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .button {
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: var(--jzr-radius-md);
+      border: 1px solid var(--jzr-line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 15px;
+      font-family: var(--jzr-body-font);
+      cursor: pointer;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .button--primary {
+      background: var(--jzr-moss);
+      border-color: var(--jzr-moss);
+      color: var(--jzr-white);
+    }
+
+    .button--ghost {
+      background: transparent;
+      color: var(--jzr-ink);
+    }
+
+    .footer__inner {
+      padding: 20px 0 32px;
+    }
+
+    .footer__inner p {
+      margin: 0;
+    }
+
+    @media (max-width: 960px) {
+      .topbar__inner,
+      .background-hero,
+      .compose-body,
+      .compose-modal__head {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar__inner {
+        padding: 14px 0;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .background-memory,
+      .preview-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar__inner,
+      .background-stage,
+      .footer__inner {
+        width: min(100% - 24px, var(--jzr-max-width));
+      }
+
+      .nav,
+      .close-link,
+      .ghost-link,
+      .button {
+        width: 100%;
+      }
+
+      .compose-modal {
+        width: min(100% - 16px, 1120px);
+        padding: 18px;
+        max-height: calc(100vh - 24px);
+      }
+
+      .form-actions {
+        display: grid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .close-link,
+      .ghost-link,
+      .button,
+      .tab-row__item {
+        transition-duration: 0.01ms;
+        transform: none !important;
+      }
+    }
+  </style>
+</body>
+</html>

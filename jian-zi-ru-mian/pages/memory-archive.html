@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>见字如面｜全部记忆</title>
+    <style id="theme-vars">
+:root {
+  --jzr-paper: #f8f7f2;
+  --jzr-paper-deep: #f0eee6;
+  --jzr-ink: #1f211d;
+  --jzr-muted: #686b62;
+  --jzr-line: #d8d5ca;
+  --jzr-moss: #4f6345;
+  --jzr-moss-deep: #394a34;
+  --jzr-seal: #965944;
+  --jzr-white: #fffdf8;
+  --jzr-title-font: "Songti SC", STSong, SimSun, serif;
+  --jzr-body-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --jzr-radius-sm: 4px;
+  --jzr-radius-md: 8px;
+  --jzr-radius-lg: 14px;
+  --jzr-shadow-soft: 0 18px 40px rgba(31, 33, 29, 0.05);
+  --jzr-shadow-paper: 0 22px 55px rgba(57, 74, 52, 0.05);
+  --jzr-max-width: 1400px;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--jzr-body-font);
+  background: var(--jzr-paper);
+  color: var(--jzr-ink);
+}
+
+.font-title {
+  font-family: var(--jzr-title-font);
+}
+
+.font-body {
+  font-family: var(--jzr-body-font);
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-muted: var(--jzr-muted);
+  }
+  @layer base {
+    body { background: var(--jzr-background); color: var(--jzr-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#">见字如面</a>
+      <nav class="nav" aria-label="主导航">
+        <a class="nav__item" href="#" data-dom-id="archive-back-home">共同记忆</a>
+        <a class="nav__item nav__item--active" href="#">全部记忆</a>
+        <a class="nav__item" href="#" data-dom-id="archive-open-letters">往来书信</a>
+      </nav>
+      <button class="add-button" type="button" data-dom-id="archive-open-compose">添加记忆</button>
+    </div>
+  </header>
+
+  <main class="archive-page">
+    <section class="archive-hero">
+      <div class="archive-hero__main">
+        <h1 class="font-title archive-title">记忆档案</h1>
+        <p class="archive-lead">那些值得被收好的日子</p>
+        <p class="archive-copy">
+          共同的生活被按照片、视频与文字整理成连续的页码。它完整、可回看，也保留了翻阅时应有的呼吸感。
+        </p>
+      </div>
+      <div class="archive-hero__note">
+        <p>共收藏 36 条记忆，最近更新于六月十六日。添加新条目时，不会打断旧日子的顺序。</p>
+      </div>
+    </section>
+
+    <section class="archive-list" aria-label="记忆档案列表">
+      <article class="archive-entry archive-entry--photo">
+        <div class="archive-entry__side">
+          <p class="entry-type">照片档</p>
+          <p class="entry-date">六月十六日</p>
+        </div>
+        <div class="archive-entry__main">
+          <img class="entry-photo" src="../assets/shared-memory-photo.png" alt="共同记忆里的生活照片">
+          <div class="entry-copy">
+            <h2 class="font-title entry-title">晚风一页</h2>
+            <p class="entry-body">傍晚的照片被放在档案第一页。你说那天的风像在翻动一本旧册页，所以它后来也成了“见字如面”的首页底图。</p>
+            <p class="entry-meta">标签：并肩走路、晚风、第一张放进册页的照片</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="archive-entry archive-entry--video">
+        <div class="archive-entry__side">
+          <p class="entry-type">视频档</p>
+          <p class="entry-date">六月十二日</p>
+        </div>
+        <div class="archive-entry__main archive-entry__main--single">
+          <div class="video-card">
+            <div class="video-card__cover">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="entry-copy">
+              <h2 class="font-title entry-title">窗边片段</h2>
+              <p class="entry-body">二十七秒的安静视频，没有对白，只有水烧开的声音和纸被风吹起的细小动静。它被保留在每次整理旧照片时都会重新点开的那一栏。</p>
+              <p class="entry-meta">时长：00:27｜归档方式：与同日信件并列收录</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="archive-entry archive-entry--text">
+        <div class="archive-entry__side">
+          <p class="entry-type">文字档</p>
+          <p class="entry-date">六月十四日</p>
+        </div>
+        <div class="archive-entry__main archive-entry__main--single">
+          <div class="text-sheet">
+            <div class="entry-copy">
+              <h2 class="font-title entry-title">纸边短句</h2>
+              <p class="entry-body">“下雨的时候别急着回去，先抬头看一下窗上的倒影。”林澄写下这一句时，周屿后来在旁边补了一行字，让整段话有了回声，也让它像一封未命名的短信。</p>
+              <p class="entry-meta">附注：原件保留在书信页的草稿夹里。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="archive-entry">
+        <div class="archive-entry__side">
+          <p class="entry-type">文字档</p>
+          <p class="entry-date">六月八日</p>
+        </div>
+        <div class="archive-entry__main archive-entry__main--single">
+          <div class="entry-copy entry-copy--bordered">
+            <h2 class="font-title entry-title">散步清单</h2>
+            <p class="entry-body">这是一份很短的清单：路灯下停一次、买一袋热栗子、把路口那家店重新拍一张。它不是计划表，更像是以后回看的导航线。</p>
+            <p class="entry-meta">备注：被标记为“以后还要再做一次”。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>档案按照真实顺序整理，没有点赞、转发和公开状态，只有两个人继续补写。</p>
+    </div>
+  </footer>
+
+  <style>
+    body {
+      background: var(--jzr-paper);
+    }
+
+    .topbar,
+    .footer {
+      border-bottom: 1px solid var(--jzr-line);
+      background: var(--jzr-paper);
+    }
+
+    .footer {
+      border-bottom: 0;
+      border-top: 1px solid var(--jzr-line);
+    }
+
+    .topbar__inner,
+    .archive-page,
+    .footer__inner {
+      width: min(100% - 32px, var(--jzr-max-width));
+      margin: 0 auto;
+    }
+
+    .topbar__inner {
+      min-height: 72px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .brand,
+    .nav__item {
+      color: var(--jzr-ink);
+      text-decoration: none;
+    }
+
+    .brand {
+      font-family: var(--jzr-title-font);
+      font-size: 24px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      overflow-x: auto;
+    }
+
+    .nav__item {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      font-size: 15px;
+    }
+
+    .nav__item--active {
+      border-bottom-color: var(--jzr-moss);
+    }
+
+    .add-button {
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid var(--jzr-moss);
+      border-radius: var(--jzr-radius-md);
+      background: var(--jzr-moss);
+      color: var(--jzr-white);
+      font-size: 15px;
+      font-family: var(--jzr-body-font);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 180ms ease, background-color 180ms ease;
+    }
+
+    .add-button:hover,
+    .add-button:focus-visible {
+      background: var(--jzr-moss-deep);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .archive-page {
+      padding: 32px 0 60px;
+    }
+
+    .archive-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 24px;
+      align-items: end;
+      padding-bottom: 34px;
+      border-bottom: 1px solid var(--jzr-line);
+    }
+
+    .archive-title,
+    .entry-title {
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .archive-title {
+      font-size: clamp(30px, 4vw, 48px);
+      text-wrap: balance;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    .archive-lead,
+    .archive-copy,
+    .archive-hero__note p,
+    .entry-body,
+    .entry-meta {
+      margin: 0;
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    .archive-lead {
+      margin-top: 14px;
+      font-size: 20px;
+    }
+
+    .archive-copy {
+      margin-top: 18px;
+      color: var(--jzr-muted);
+      max-width: 42rem;
+    }
+
+    .archive-hero__note {
+      border-left: 1px solid var(--jzr-line);
+      padding-left: 20px;
+    }
+
+    .archive-hero__note p,
+    .entry-meta {
+      color: var(--jzr-muted);
+    }
+
+    .archive-list {
+      display: grid;
+      gap: 0;
+      padding-top: 10px;
+    }
+
+    .archive-entry {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 22px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--jzr-line);
+    }
+
+    .archive-entry__side {
+      display: grid;
+      align-content: start;
+      gap: 2px;
+    }
+
+    .entry-type,
+    .entry-date {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--jzr-muted);
+    }
+
+    .archive-entry__main {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .archive-entry__main--single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .entry-photo {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--jzr-radius-sm);
+    }
+
+    .entry-copy {
+      min-width: 0;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .entry-copy--bordered {
+      padding-left: 20px;
+      border-left: 1px solid var(--jzr-line);
+    }
+
+    .entry-title {
+      font-size: 24px;
+    }
+
+    .video-card,
+    .text-sheet {
+      background: color-mix(in srgb, var(--jzr-paper) 82%, var(--jzr-paper-deep) 18%);
+      border: 1px solid var(--jzr-line);
+      border-radius: var(--jzr-radius-md);
+      padding: 18px;
+    }
+
+    .video-card {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .video-card__cover {
+      min-height: 160px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid color-mix(in srgb, var(--jzr-line) 80%, var(--jzr-paper) 20%);
+      border-radius: var(--jzr-radius-sm);
+      background: color-mix(in srgb, var(--jzr-moss) 7%, var(--jzr-paper) 93%);
+    }
+
+    .video-card__cover span {
+      border-radius: var(--jzr-radius-sm);
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--jzr-paper) 76%, var(--jzr-white) 24%) 0%, color-mix(in srgb, var(--jzr-moss) 18%, var(--jzr-paper) 82%) 100%);
+    }
+
+    .footer__inner {
+      padding: 20px 0 32px;
+    }
+
+    .footer__inner p {
+      margin: 0;
+      color: var(--jzr-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 960px) {
+      .topbar__inner,
+      .archive-hero,
+      .archive-entry,
+      .archive-entry__main,
+      .video-card {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar__inner {
+        padding: 14px 0;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .archive-hero__note {
+        border-left: 0;
+        border-top: 1px solid var(--jzr-line);
+        padding-left: 0;
+        padding-top: 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar__inner,
+      .archive-page,
+      .footer__inner {
+        width: min(100% - 24px, var(--jzr-max-width));
+      }
+
+      .nav,
+      .add-button {
+        width: 100%;
+      }
+
+      .add-button {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .add-button {
+        transition-duration: 0.01ms;
+        transform: none !important;
+      }
+    }
+  </style>
+</body>
+</html>
